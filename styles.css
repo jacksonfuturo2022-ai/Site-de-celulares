@@ -1,0 +1,423 @@
+/* =========================================================
+   (BASE DO SITE)
+========================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: radial-gradient(circle, #091221 0%, #1d50b8 60%, #4facfe 100%);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 60px;
+    position: absolute;
+    width: 100%;
+    z-index: 100;
+}
+
+header img {
+    height: 100px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #4facfe;
+}
+
+.carrinho {
+    cursor: pointer;
+    background: rgba(255,255,255,0.1);
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+
+#contador-carrinho {
+    background: #ef4444;
+    padding: 2px 6px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* =========================================================
+   CONTROLE DE TELAS
+========================================================= */
+.tela-oculta {
+    display: none;
+    padding: 150px 50px;
+    text-align: center;
+    min-height: 100vh;
+}
+
+.tela-ativa {
+    display: block;
+}
+
+/* =========================================================
+   INÍCIO / SLIDER
+========================================================= */
+#inicio {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 100px;
+}
+
+.slide-container {
+    display: none;
+    align-items: center;
+    gap: 80px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.slide-container.ativo {
+    display: flex;
+    animation: deslizar 0.5s ease-in-out forwards;
+}
+
+@keyframes deslizar {
+    from { opacity: 0; transform: translateX(50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.slide-imagem img {
+    max-width: 400px;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5));
+}
+
+.slide-texto {
+    flex: 1;
+    text-align: right;
+}
+
+.slide-texto h1 {
+    font-size: 4rem;
+}
+
+.btn-saiba-mais {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+/* SETAS */
+.seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #fff;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 18px;
+}
+
+.seta-esquerda { left: 40px; }
+.seta-direita { right: 40px; }
+
+/* INDICADORES */
+.indicadores {
+    position: absolute;
+    bottom: 50px;
+    left: 60px;
+}
+
+.barras {
+    display: flex;
+    gap: 5px;
+}
+
+.barra {
+    width: 30px;
+    height: 3px;
+    background: rgba(255,255,255,0.4);
+}
+
+.barra.ativa {
+    background: #fff;
+}
+
+/* =========================================================
+   BOTÃO FLUTUANTE + CHAT 
+========================================================= */
+.btn-flutuante {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: 0.3s;
+}
+
+.btn-flutuante:hover {
+    background: #1d4ed8;
+}
+
+.chat-oculto {
+    display: none;
+}
+
+#janela-chat {
+    position: fixed;
+    bottom: 90px;
+    right: 30px;
+    width: 300px;
+    background: #fff;
+    color: #000;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    z-index: 1000;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#janela-chat.ativo {
+    display: flex;
+}
+
+.chat-header {
+    background: #2563eb;
+    color: #fff;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+.chat-header button {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+}
+
+.chat-body {
+    padding: 15px;
+    height: 200px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #f8fafc;
+}
+
+.chat-input {
+    display: flex;
+    border-top: 1px solid #ddd;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    outline: none;
+}
+
+.chat-input button {
+    padding: 10px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.msg-robo {
+    background: #e2e8f0;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 13px;
+    align-self: flex-start;
+}
+
+.msg-user {
+    background: #2563eb;
+    color: #fff;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 13px;
+    align-self: flex-end;
+}
+
+/* =========================================================
+   CATÁLOGO
+========================================================= */
+.tela-catalogo {
+    padding: 150px 50px 50px;
+    text-align: center;
+}
+
+.tela-catalogo h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.grade-produtos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+}
+
+/* CARD PRODUTO */
+.card-produto {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 10px 20px;
+    text-align: center;
+    margin-top: 120px;
+    width: 300px;
+    position: relative;
+    backdrop-filter: blur(10px);
+    transition: 0.3s ease;
+}
+
+.card-produto:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.card-produto img {
+    width: 100%;
+    height: 400px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.card-produto h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+/* PREÇOS */
+.preco {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #4facfe;
+    margin-bottom: 20px;
+}
+
+.preco-antigo {
+    text-decoration: line-through;
+    color: #94a3b8;
+    font-size: 1rem;
+}
+
+.preco-novo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #ef4444;
+    margin-bottom: 20px;
+}
+
+/* PROMO */
+.tag-desconto {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    background: #ef4444;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 1rem;
+    transform: rotate(10deg);
+}
+
+/* BOTÃO */
+.btn-comprar {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-comprar:hover {
+    background: #1d4ed8;
+    transform: scale(1.02);
+}
+
+/* =========================================================
+   MODAL CARRINHO
+========================================================= */
+.modal-oculto {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.modal-conteudo {
+    background: #fff;
+    color: #333;
+    width: 90%;
+    max-width: 450px;
+    padding: 25px;
+    border-radius: 15px;
+    position: relative;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-conteudo h2 {
+    text-align: center;
+    color: #1d50b8;
+    margin-bottom: 20px;
+}
+

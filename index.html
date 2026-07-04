@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JV Celulares</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- FONTE -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- =========================================================
+         CABEÇALHO
+    ========================================================= -->
+    <header>
+        <div class="logo">
+            <img src="img/logon.png.png" alt="JV Celulares">
+        </div>
+
+        <nav>
+            <a href="#" onclick="mudarTela('inicio')">Início</a>
+            <a href="#" onclick="mudarTela('celulares')">Celulares</a>
+            <a href="#" onclick="mudarTela('promocoes')">Promoções</a>
+        </nav>
+
+        <div class="carrinho" onclick="abrirCarrinho()">
+            🛒 <span id="contador-carrinho">0</span>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         INÍCIO (SLIDER)
+    ========================================================= -->
+    <main id="inicio" class="tela-ativa">
+
+        <button class="seta seta-esquerda" onclick="mudarSlide(-1)">❮</button>
+
+        <!-- SLIDE 1 -->
+        <div class="slide-container ativo">
+            <div class="slide-imagem">
+                <img src="img/celular 01.png.png" alt="Celular 1">
+            </div>
+            <div class="slide-texto">
+                <span class="subtitulo">JV CELULARES</span>
+                <h1>JV X Pro 01</h1>
+                <p>Design moderno e potência avançada.</p>
+                <button class="btn-saiba-mais"
+                    onclick="adicionarAoCarrinho('JV X Pro 01', 2499.00, 'img/celular 01.png.png')">
+                    Adicionar 🛒
+                </button>
+            </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide-container">
+            <div class="slide-imagem">
+                <img src="img/celular 02.png.png" alt="Celular 2">
+            </div>
+            <div class="slide-texto">
+                <span class="subtitulo">JV CELULARES</span>
+                <h1>JV X Pro 02</h1>
+                <p>Câmera de alta resolução e bateria duradoura.</p>
+                <button class="btn-saiba-mais"
+                    onclick="adicionarAoCarrinho('JV X Pro 02', 3199.00, 'img/celular 02.png.png')">
+                    Adicionar 🛒
+                </button>
+            </div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="slide-container">
+            <div class="slide-imagem">
+                <img src="img/celular 03.png.png" alt="Celular 3">
+            </div>
+            <div class="slide-texto">
+                <span class="subtitulo">JV CELULARES</span>
+                <h1>JV X Pro 03</h1>
+                <p>O melhor custo-benefício do mercado.</p>
+                <button class="btn-saiba-mais"
+                    onclick="adicionarAoCarrinho('JV X Pro 03', 4599.00, 'img/celular 03.png.png')">
+                    Adicionar 🛒
+                </button>
+            </div>
+        </div>
+
+        <button class="seta seta-direita" onclick="mudarSlide(1)">❯</button>
+
+        <!-- INDICADORES -->
+        <div class="indicadores">
+            <h2 id="numero-slide">01</h2>
+            <div class="barras">
+                <div class="barra ativa"></div>
+                <div class="barra"></div>
+                <div class="barra"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- =========================================================
+         CATÁLOGO - CELULARES
+    ========================================================= -->
+    <section id="celulares" class="tela-oculta tela-catalogo">
+
+        <div class="grade-produtos">
+
+            <div class="card-produto">
+                <img src="img/celular 01.png.png" alt="Celular 1">
+                <h3>JV X Pro 01</h3>
+                <p class="preco">R$ 2.499,00</p>
+                <button class="btn-comprar"
+                    onclick="adicionarAoCarrinho('JV X Pro 01', 2499.00, 'img/celular 01.png.png')">
+                    Adicionar ao Carrinho 🛒
+                </button>
+            </div>
+
+            <div class="card-produto">
+                <img src="img/celular 02.png.png" alt="Celular 2">
+                <h3>JV X Pro 02</h3>
+                <p class="preco">R$ 3.199,00</p>
+                <button class="btn-comprar"
+                    onclick="adicionarAoCarrinho('JV X Pro 02', 3199.00, 'img/celular 02.png.png')">
+                    Adicionar ao Carrinho 🛒
+                </button>
+            </div>
+
+            <div class="card-produto">
+                <img src="img/celular 03.png.png" alt="Celular 3">
+                <h3>JV X Pro 03</h3>
+                <p class="preco">R$ 4.599,00</p>
+                <button class="btn-comprar"
+                    onclick="adicionarAoCarrinho('JV X Pro 03', 4599.00, 'img/celular 03.png.png')">
+                    Adicionar ao Carrinho 🛒
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================
+         CATÁLOGO - PROMOÇÕES
+    ========================================================= -->
+    <section id="promocoes" class="tela-oculta tela-catalogo">
+
+        <div class="grade-produtos">
+
+            <div class="card-produto destaque-promo">
+                <div class="tag-desconto">-20%</div>
+                <img src="img/celular 01.png.png" alt="Celular 1">
+                <h3>JV X Pro 01</h3>
+                <p class="preco-antigo">De R$ 2.499,00</p>
+                <p class="preco-novo">Por R$ 1.999,00</p>
+                <button class="btn-comprar"
+                    onclick="adicionarAoCarrinho('JV X Pro 01', 1999.00, 'img/celular 01.png.png')">
+                    Adicionar Oferta 🛒
+                </button>
+            </div>
+
+            <div class="card-produto destaque-promo">
+                <div class="tag-desconto">-15%</div>
+                <img src="img/celular 02.png.png" alt="Celular 2">
+                <h3>JV X Pro 02</h3>
+                <p class="preco-antigo">De R$ 3.199,00</p>
+                <p class="preco-novo">Por R$ 2.719,00</p>
+                <button class="btn-comprar"
+                    onclick="adicionarAoCarrinho('JV X Pro 02', 2719.00, 'img/celular 02.png.png')">
+                    Adicionar Oferta 🛒
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================
+         CHAT
+    ========================================================= -->
+    <div id="janela-chat" class="chat-oculto">
+        <div class="chat-header">
+            <span>🤖 Atendimento JV</span>
+            <button onclick="toggleChat()">✖</button>
+        </div>
+
+        <div class="chat-body" id="chat-body">
+            <p class="msg-robo">Olá! Sou o assistente virtual da JV Celulares. Como posso te ajudar hoje?</p>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="input-msg" placeholder="Digite sua dúvida...">
+            <button onclick="enviarMensagem()">Enviar</button>
+        </div>
+    </div>
+
+    <button class="btn-flutuante" onclick="toggleChat()">
+        💬 Fale Conosco
+    </button>
+
+    <!-- =========================================================
+         CARRINHO (MODAL)
+    ========================================================= -->
+    <div id="modal-carrinho" class="modal-oculto">
+
+        <div class="modal-conteudo">
+            <span class="fechar-modal" onclick="fecharCarrinho()">✖</span>
+
+            <h2>Seu Carrinho</h2>
+
+            <div id="lista-carrinho"></div>
+
+            <div class="total-carrinho">
+                Total: <span id="valor-total">R$ 0,00</span>
+            </div>
+
+            <div class="pagamento-opcoes">
+                <h3>Forma de Pagamento</h3>
+                <label><input type="radio" name="pagamento" value="pix" checked> Pix</label>
+                <label><input type="radio" name="pagamento" value="cartao"> Cartão</label>
+            </div>
+
+            <button class="btn-finalizar" onclick="finalizarCompra()">
+                Finalizar Compra
+            </button>
+        </div>
+
+    </div>
+
+    <!-- SCRIPT -->
+    <script src="scripts.js"></script>
+
+</body>
+
+</html>
